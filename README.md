@@ -1,17 +1,24 @@
-# React + Vite
+# Sonora
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive React music player that searches Audius and streams playable catalog tracks with the documented Audius stream endpoint.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. Install Node.js (version 20.19+ or 22.12+ for the installed Vite version).
+2. Install dependencies with `npm install`.
+3. Optional: copy `.env.example` to `.env` and set `VITE_AUDIUS_SEARCH_QUERY`.
+4. Start the development server with `npm run dev`, then open the local URL printed by Vite.
 
-## React Compiler
+Use `npm run build` to create a production build and `npm run lint` to check the source.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Search query
 
-## Expanding the ESLint configuration
+The app loads up to 10 results for `lofi` by default. Change `VITE_AUDIUS_SEARCH_QUERY` in `.env` to any Audius catalog search term (for example, `VITE_AUDIUS_SEARCH_QUERY=jazz`), then restart the Vite server. The playlist only includes results Audius marks as streamable.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-# CodeAlpha_MusicPlayer
+## API and credentials
+
+Search requests use `GET https://api.audius.co/v1/tracks/search`; playback uses `GET https://api.audius.co/v1/tracks/{track_id}/stream` directly from the single HTML audio element. The app does not download or host audio files. If artwork is unavailable, the player shows a placeholder. Stream errors are surfaced so another result can be selected.
+
+Audius documents read-only access without credentials; an API key is optional for higher rate limits. No key is required for this app. Never put a secret in a `VITE_` variable, since Vite exposes those values to browser code. If you later need an API key, keep it in a server-side environment variable and make API requests through a backend proxy.
+
+Refer to the [Audius API documentation](https://docs.audius.co/api/) and follow its current usage requirements.
